@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social PRO Downloader</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="side-brand">
+    <div class="download-orb">⇩</div>
+    <div class="side-name">Social <span>PRO</span><br>Downloader</div>
+    <div class="tagline">Download · Save · Enjoy</div>
+  </div>
+
+  <nav class="side-nav">
+    <button class="nav active">⌂ <span>Home</span></button>
+    <button class="nav">◷ <span>Download History</span></button>
+    <button class="nav">🛠 <span>Tools</span></button>
+    <button class="nav">⚙ <span>Settings</span></button>
+    <button class="nav">ⓘ <span>About</span></button>
+  </nav>
+
+  <div class="promo">
+    <div class="rocket">🚀</div>
+    <strong>Fast &amp; Free<br>Downloader</strong>
+    <p>Get Your Favorite<br>Videos Anytime!</p>
+  </div>
+</aside>
+
+<main>
+<header class="topbar">
+  <div class="brand-area">
+    <div class="platform-strip">
+      <span>♪</span><span>▶</span><span>◎</span><span>f</span>
+    </div>
+    <div class="brand-title">Social <b>PRO</b><br><span>Downloader</span>
+      <small>TikTok • YouTube • Instagram • Facebook Downloader</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button>◉ &nbsp;Cookies</button>
+    <button>⟳ &nbsp;Auto Update</button>
+    <button>▱ &nbsp;Folder</button>
+    <button class="gear">⚙</button>
+    <div class="online"><i></i> Online v2.0</div>
+  </div>
+</header>
+
+<section class="tabs">
+  <button class="tab active">🔗 &nbsp;Direct &amp; Batch Links</button>
+  <button class="tab">▱ &nbsp;Channel &amp; Profile Bulk <b>PRO</b></button>
+  <button class="tab">♧ &nbsp;Queue &amp; Progress <em id="queueCount">0</em></button>
+  <button class="tab">▦ &nbsp;Library <em>0</em></button>
+</section>
+
+<section class="download-card card">
+  <div class="card-title"><span class="cyan-icon">⇩</span> Download Videos &amp; Audios</div>
+  <div class="card-sub">Paste single URL or multiple links from TikTok, YouTube, or Instagram for instant or bulk high-speed downloads.</div>
+
+  <div class="format-row">
+    <button class="format-btn active">▣ &nbsp;HD MP4 (Video)</button>
+    <button class="format-btn">♫ &nbsp;MP3 (Audio Only)</button>
+  </div>
+
+  <div class="supported-label">Supported Platforms:</div>
+  <div class="platforms">
+    <button class="platform selected">⚙ Auto-Detect</button>
+    <button class="platform tiktok">TikTok (No Watermark)</button>
+    <button class="platform youtube">YouTube (Videos/Shorts)</button>
+    <button class="platform instagram">Instagram (Reels/Posts)</button>
+    <button class="platform facebook">Facebook (Videos/Reels/Photos)</button>
+    <button class="platform xplatform">X / Twitter</button>
+  </div>
+
+  <div class="mode-row">
+    <div>
+      <button class="mode active">Single Link</button>
+      <button class="mode">Multi / Batch Links</button>
+    </div>
+    <button class="import-btn">⇧ &nbsp;Import .txt File</button>
+  </div>
+
+  <div class="url-row">
+    <span class="link-icon">↗</span>
+    <input id="url" placeholder="Paste link (TikTok, YouTube, Instagram Reel, or Facebook Video/Photo)..." autocomplete="off">
+    <button class="clear-x" id="clear">×</button>
+    <button class="preview">◉ &nbsp;Preview</button>
+  </div>
+
+  <div class="bottom-row">
+    <label class="organize"><input type="checkbox" checked> <span>✓</span> Organize into creator subfolders <b>(</b> <strong>download/Creator_Name</strong> <b>)</b></label>
+    <div class="quality">
+      <select id="format" hidden><option value="mp4">mp4</option></select>
+      <select id="quality">
+        <option value="best">Best Quality</option>
+        <option value="4k">Best / 4K</option>
+        <option value="1080p">1080p</option>
+        <option value="720p">720p</option>
+      </select>
+    </div>
+    <button class="download-now" id="download">⇩ &nbsp;Download Now</button>
+  </div>
+  <div id="message" class="message"></div>
+</section>
+
+<section class="profile-card card">
+  <div class="card-title"><span class="cyan-icon">♙</span> Download Account Profile Picture (DP)</div>
+  <div class="card-sub">Paste any creator's profile link or @Username (TikTok, Instagram, YouTube, Facebook) to download their original HD profile image.</div>
+
+  <div class="dp-platforms">
+    <button class="platform selected">Auto-Detect</button>
+    <button class="platform">TikTok</button>
+    <button class="platform">Instagram</button>
+    <button class="platform">YouTube</button>
+    <button class="platform">Facebook</button>
+  </div>
+
+  <div class="dp-row">
+    <span class="link-icon">↗</span>
+    <input placeholder="Paste profile link or @username (e.g. https://www.instagram.com/natgeo or @TED)...">
+    <button class="clear-x">×</button>
+    <button class="preview">◉ &nbsp;Preview DP</button>
+    <button class="download-dp">⇩ &nbsp;Download DP</button>
+  </div>
+</section>
+
+<section class="lower-grid">
+  <div class="card">
+    <div class="section-head"><h2>Queue &amp; Progress</h2><span id="activeLabel">0 active</span></div>
+    <div id="jobs" class="jobs"><div class="empty">No downloads yet</div></div>
+  </div>
+  <div class="card status-card">
+    <div class="section-head"><h2>System Status</h2></div>
+    <div class="stat"><span>Engine</span><b>Ready</b></div>
+    <div class="stat"><span>Mode</span><b>Local</b></div>
+    <div class="stat"><span>Queue</span><b id="statQueue">0</b></div>
+  </div>
+</section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
